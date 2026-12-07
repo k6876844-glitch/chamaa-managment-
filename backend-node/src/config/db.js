@@ -1,7 +1,8 @@
 const mysql = require('mysql2/promise');
 
 // One shared connection pool for the whole app.
-const pool = mysql.createPool({
+const databaseUrl = process.env.DATABASE_URL;
+const pool = mysql.createPool(databaseUrl || {
   host: process.env.DB_HOST || '127.0.0.1',
   port: Number(process.env.DB_PORT) || 3306,
   user: process.env.DB_USER || 'root',
