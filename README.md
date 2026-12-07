@@ -83,6 +83,14 @@ Open http://localhost:5500/app.html and log in with the chairperson's phone numb
 Add the treasurer, secretary and members from the Members page, or share the chama's join code
 (Settings → My chama) so members can sign up themselves with **Join a chama**.
 
+## Deploy to Render
+
+Use the repository root as the Render service's **Root Directory**, with build command `cd backend-node && npm ci`
+and start command `cd backend-node && npm start`. The service serves the frontend at `/` and the API under `/api`.
+Render does not provide MySQL, so configure `DATABASE_URL` with a reachable external MySQL connection string and
+set `JWT_SECRET` in the Render environment. Create the tables once from the Render Shell with
+`cd backend-node && npm run db:init`; the health endpoint returns an error until the database is reachable.
+
 ## Notes
 
 - Interest is flat: KES 10,000 at 10% means KES 11,000 to repay. The default rate lives in the `settings` table.
